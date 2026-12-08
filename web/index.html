@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>CIPHARE · Private file sharing</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"><img src="/favicon.ico" width="32" height="32" alt="" />Ciphare</a>
+      <nav aria-label="Main">
+        <a href="/encode">Send</a><a href="/decode">Receive</a><a href="/keys">Keys</a
+        ><a href="/community">Board</a>
+      </nav>
+    </header>
+    <main>
+      <noscript>CIPHARE requires JavaScript to encrypt and decrypt in your browser.</noscript>
+      <section id="encode" hidden>
+        <h1>Send a private file</h1>
+        <p>
+          Your browser encrypts the file and its name for one recipient. Ask them for their
+          <a href="/keys">public key</a> first.
+        </p>
+        <form id="send-form">
+          <label
+            >Recipient’s public key<input id="public-file" required type="file" accept=".cpublic"
+          /></label>
+          <output id="verify" class="fingerprint"></output>
+          <label
+            >File to encrypt <small>Up to 2 MiB</small><input id="payload" required type="file"
+          /></label>
+          <div class="row">
+            <label
+              >Link expires after<select id="ttl">
+                <option value="600">10 minutes</option>
+                <option value="3600">1 hour</option>
+                <option value="86400" selected>1 day</option>
+                <option value="604800">7 days</option>
+              </select></label
+            >
+            <label
+              >Download limit <small>0 for unlimited</small
+              ><input type="number" id="reads" min="0" max="20" value="1" required
+            /></label>
+          </div>
+          <button>Encrypt and create link</button>
+        </form>
+        <div id="send-result" hidden>
+          <label>Share this link with your recipient<input id="share-link" readonly /></label>
+        </div>
+        <p>Netlify can see your IP address, transfer time, and encrypted file size. Anyone with the link can use a download. Opening the file also requires the recipient’s private key.</p>
+      </section>
+      <section id="decode" hidden>
+        <h1>Receive a file</h1>
+        <p>
+          Open the sender’s link with the private key that matches their recipient. Each retrieval
+          uses one download, even if the transfer is interrupted.
+        </p>
+        <form id="receive-form">
+          <label
+            >Share link<input
+              id="received-link"
+              type="url"
+              autocomplete="off"
+              spellcheck="false"
+              required
+          /></label>
+          <label
+            >Your private key<input id="private-file" type="file" accept=".cprivate" required
+          /></label>
+          <label
+            >Key passphrase<input
+              id="unlock"
+              type="password"
+              maxlength="1024"
+              autocomplete="off"
+              required
+          /></label>
+          <button>Retrieve and decrypt</button>
+        </form>
+        <div id="receive-result"></div>
+      </section>
+      <section id="keys" hidden>
+        <h1>Create recipient keys</h1>
+        <p>
+          Share the public key with your sender. Keep the private key and its passphrase safe.
+          Losing either prevents recovery.
+        </p>
+        <form id="key-form">
+          <label
+            >New key passphrase <small>At least 15 characters</small
+            ><input
+              id="pass"
+              type="password"
+              minlength="15"
+              maxlength="1024"
+              autocomplete="new-password"
+              required
+          /></label>
+          <label
+            >Confirm passphrase<input
+              id="confirm-pass"
+              type="password"
+              maxlength="1024"
+              autocomplete="new-password"
+              required
+          /></label>
+          <button>Create key pair</button>
+        </form>
+        <div id="key-result"></div>
+      </section>
+      <section id="community" hidden>
+        <h1>Community board</h1>
+        <p>
+          Posts and comments are public. Use an alias and leave out identifying details. This tab
+          holds your deletion keys until you close it.
+        </p>
+        <form id="post-form">
+          <label>Title<input id="post-title" required maxlength="100" /></label>
+          <label>Post<textarea id="post-content" required maxlength="2000"></textarea></label>
+          <div class="row">
+            <label
+              >Alias for posts and replies<input id="alias" maxlength="40" placeholder="Anonymous"
+            /></label>
+            <label
+              >Days to keep posts and replies<input
+                id="days"
+                type="number"
+                min="1"
+                max="90"
+                value="7"
+                required
+            /></label>
+          </div>
+          <button>Publish post</button>
+        </form>
+        <div id="posts"></div>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <footer>
+      <span>CIPHARE · Andrea’s capstone project</span
+      ><a href="https://github.com/TonyMontana-dev/ciphare" rel="noreferrer">Source code</a>
+    </footer>
+  </body>
+</html>

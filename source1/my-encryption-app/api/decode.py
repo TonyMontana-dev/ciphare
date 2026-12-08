@@ -112,10 +112,8 @@ def decode():
         # Update `reads` or delete if exhausted
         remaining_reads = metadata["reads"] - 1
         if remaining_reads > 0:
-            requests.post(
-                f"{UPSTASH_REDIS_URL}/hincrby/{key}/reads/-1",
-                headers=HEADERS
-            )
+            r = f"{UPSTASH_REDIS_URL}/hincrby/{key}/reads/-1"
+            requests.post(r, headers=HEADERS)
         else:
             requests.post(
                 f"{UPSTASH_REDIS_URL}/del/{key}",
